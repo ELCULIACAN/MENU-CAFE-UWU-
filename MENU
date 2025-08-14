@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UWU CAFE</title>
+    <!-- Incluyendo la librería de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fce7f3; /* Un rosa muy claro para el fondo */
+            /* Reglas para evitar la selección de texto */
+            -webkit-user-select: none;  /* Chrome, Safari, Opera */
+            -moz-user-select: none;     /* Firefox */
+            -ms-user-select: none;      /* Internet Explorer/Edge */
+            user-select: none;          /* Estandar */
+        }
+        .page-section {
+            transition: opacity 0.5s ease-in-out;
+            opacity: 1;
+        }
+        .page-section.hidden {
+            display: none;
+            opacity: 0;
+        }
+        /* Estilos para el modal de reserva */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+    <!-- Barra de navegación -->
+    <header class="bg-pink-400 text-white p-4 shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center">
+            <!-- El logo sigue llevando a la página principal -->
+            <a href="javascript:void(0)" onclick="showPage('principal')" class="text-3xl font-bold">UWU CAFE</a>
+            <div class="space-x-4 md:flex">
+                <!-- Se ha quitado el enlace a la página principal de aquí -->
+                <a href="javascript:void(0)" onclick="showPage('menu')" class="text-lg hover:text-pink-100 transition duration-300">Menú</a>
+                <a href="javascript:void(0)" onclick="showPage('paquetes')" class="text-lg hover:text-pink-100 transition duration-300">Paquetes</a>
+                <a href="javascript:void(0)" onclick="showPage('reservaciones')" class="text-lg hover:text-pink-100 transition duration-300">Reservaciones</a>
+                <a href="javascript:void(0)" onclick="showPage('contacto')" class="text-lg hover:text-pink-100 transition duration-300">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto mt-8 p-4">
+        <!-- Sección de bienvenida -->
+        <section class="bg-pink-100 rounded-xl shadow-lg p-8 mb-12 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-center md:text-left mb-6 md:mb-0">
+                <h1 class="text-5xl font-extrabold text-pink-600 mb-4">¡Bienvenido a UWU CAFE!</h1>
+                <p class="text-xl text-gray-700">Tu lugar favorito para postres y café.</p>
+            </div>
+            <!-- Aquí puedes poner la imagen de tu logo. Reemplaza la URL de abajo. -->
+            <img src="https://i.imgur.com/RnlbI2T.gif" alt="Logo de UWU CAFE" class="w-48 h-48 rounded-full shadow-lg">
+        </section>
+
+        <!-- Contenedor para las páginas, controlado por JavaScript -->
+        <div id="content-container">
+            <!-- Página Principal: Galería y Acerca de Nosotros -->
+            <section id="principal" class="page-section">
+                <!-- Sección para imágenes del negocio -->
+                <section id="galeria" class="mb-12">
+                    <h2 class="text-4xl font-bold text-center text-pink-600 mb-8">Nuestras Instalaciones</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Espacio para la primera imagen -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105">
+                            <!-- Reemplaza esta URL con la imagen de tu negocio -->
+                            <img src="https://cdn.shopify.com/s/files/1/0672/4304/9274/products/Screenshot_26.png?v=1670001103" alt="Interior del café" class="w-full h-auto object-cover">
+                        </div>
+                        <!-- Espacio para la segunda imagen -->
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105">
+                            <!-- Reemplaza esta URL con otra imagen de tu negocio -->
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.s-EuQLv3fI4iAkKxJLC40wHaD5?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Área de mesas del café" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Sección Acerca de -->
+                <section id="acerca-de" class="bg-pink-100 rounded-xl shadow-lg p-8 mb-12 text-center">
+                    <h2 class="text-4xl font-bold text-pink-600 mb-4">Acerca de Nosotros</h2>
+                    <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+                        UWU CAFE nació de la pasión por el café y los postres que te hacen sonreír. Nuestro objetivo es crear un espacio acogedor donde puedas relajarte, disfrutar de un buen café y compartir momentos dulces con tus seres queridos.
+                    </p>
+                </section>
+            </section>
+
+            <!-- Sección de menú (oculta por defecto) -->
+            <section id="menu" class="page-section hidden">
+                <h2 class="text-4xl font-bold text-center text-pink-600 mb-8">Nuestro Menú</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Tarjeta de postre 1: pastel -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105 text-center">
+                        <!-- Reemplaza esta URL con el enlace de tu imagen de pastel 'PASTEL UWU.jpeg' -->
+                        <img src="https://i.imgur.com/lP0k0Ez.jpeg" alt="Rebanada de pastel con fresa" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">Pastel de Fresa</h3>
+                            <p class="text-gray-600">Una deliciosa rebanada de pastel con crema batida y una fresa fresca.</p>
+                            <p class="text-2xl font-bold text-pink-500 mt-4">$45</p>
+                        </div>
+                    </div>
+                    <!-- Tarjeta de postre 2: dona -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105 text-center">
+                        <!-- Reemplaza esta URL con el enlace de tu imagen de dona 'DONA UWU.jpeg' -->
+                        <img src="https://i.imgur.com/sftLQiG.jpeg" alt="Dona con glaseado morado" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">Dona Glaseada</h3>
+                            <p class="text-gray-600">Una dona suave y esponjosa con un delicioso glaseado morado.</p>
+                            <p class="text-2xl font-bold text-pink-500 mt-4">$20</p>
+                        </div>
+                    </div>
+                    <!-- Tarjeta de café caliente  -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105 text-center">
+                        <!-- Reemplaza esta URL con el enlace de tu imagen de café caliente 'ChatGPT Image 13 ago 2025, 08_26_23 p.m..jpg' -->
+                        <img src="https://i.imgur.com/qM3Z7eU.png" alt="Taza de café con carita feliz" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">Café Caliente</h3>
+                            <p class="text-gray-600">Un café con un toque especial para alegrarte el día.</p>
+                            <p class="text-2xl font-bold text-pink-500 mt-4">$30</p>
+                        </div>
+                    </div>
+                     <!-- Tarjeta de café helado -->
+                     <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105 text-center">
+                        <!-- Reemplaza esta URL con el enlace de tu imagen de café 'CAFE UWU.jpeg' -->
+                        <img src="https://i.imgur.com/Jlfu5JY.jpeg" alt="Café helado en vaso para llevar" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">Café Helado</h3>
+                            <p class="text-gray-600">Refrescante café helado perfecto para los días calurosos.</p>
+                            <p class="text-2xl font-bold text-pink-500 mt-4">$35</p>
+                        </div>
+                    </div>
+                     <!-- Tarjeta de waffle -->
+                     <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105 text-center">
+                        <!-- Reemplaza esta URL con el enlace de tu imagen de waffle 'ChatGPT Image 13 ago 2025, 08_26_36 p.m..jpg' -->
+                        <img src="https://i.imgur.com/UUAM5NT.jpeg" alt="Waffle crujiente" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-2">Waffle Clásico</h3>
+                            <p class="text-gray-600">Un waffle crujiente por fuera y suave por dentro, listo para tus aderezos favoritos.</p>
+                            <p class="text-2xl font-bold text-pink-500 mt-4">$50</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- Sección de Paquetes (oculta por defecto) -->
+            <section id="paquetes" class="page-section hidden">
+                <h2 class="text-4xl font-bold text-center text-pink-600 mb-8">Paquetes UWU</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-8 transition-transform duration-300 hover:scale-105 text-center">
+                        <!-- Aquí está tu imagen de pastel 'PASTEL UWU.jpeg' -->
+                        <img src="https://i.imgur.com/gV13n7R.jpeg" alt="Rebanada de pastel con fresa" class="w-full h-48 object-cover rounded-t-xl mb-4">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">Paquete Especial 10x10</h3>
+                        <p class="text-xl text-gray-600 mb-6">
+                            ¡Ideal para compartir con amigos o familia! Incluye 10 bebidas (café caliente o helado) y 10 postres (donas, pasteles o waffles).
+                        </p>
+                        <p class="text-4xl font-extrabold text-pink-500 mt-4">$350</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-8 transition-transform duration-300 hover:scale-105 text-center">
+                        <!-- Aquí está tu imagen de dona 'DONA UWU.jpeg' -->
+                        <img src="https://i.imgur.com/gV13n7R.jpeg" alt="Dona con glaseado morado" class="w-full h-48 object-cover rounded-t-xl mb-4">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">Paquete Especial 20x20</h3>
+                        <p class="text-xl text-gray-600 mb-6">
+                            ¡Perfecto para reuniones más grandes! Incluye 20 bebidas (café caliente o helado) y 20 postres variados.
+                        </p>
+                        <p class="text-4xl font-extrabold text-pink-500 mt-4">$500</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-8 transition-transform duration-300 hover:scale-105 text-center">
+                        <!-- Aquí está tu imagen de café helado 'CAFE UWU.jpeg' -->
+                        <img src="https://i.imgur.com/gV13n7R.jpeg" alt="Café helado en vaso para llevar" class="w-full h-48 object-cover rounded-t-xl mb-4">
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4">Paquete Especial 30x30</h3>
+                        <p class="text-xl text-gray-600 mb-6">
+                            ¡La mejor opción para fiestas y eventos! Disfruta de 30 bebidas y 30 postres para todos tus invitados.
+                        </p>
+                        <p class="text-4xl font-extrabold text-pink-500 mt-4">$750</p>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- Sección de Reservaciones para Parejas (oculta por defecto) -->
+            <section id="reservaciones" class="page-section hidden">
+                <div class="bg-pink-100 rounded-xl shadow-lg p-8 text-center flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div>
+                        <h2 class="text-4xl font-bold text-pink-600 mb-4">Reserva tu Momento Especial</h2>
+                        <p class="text-lg text-gray-700 mb-4 max-w-2xl mx-auto">
+                            ¿Buscas un lugar acogedor para una cita romántica? Reserva una mesa para dos y disfruta de un ambiente único con tu persona favorita. ¡Nosotros nos encargamos de los detalles dulces!
+                        </p>
+                        <p class="text-xl font-bold text-pink-500 mb-4">
+                            <!-- El número de teléfono ahora es un enlace para facilitar las llamadas -->
+                            Para hacer tu reservación, por favor llámanos al: <a href="tel:48079275437" class="text-pink-600 hover:underline">48079275437</a>
+                        </p>
+                    </div>
+                    <!-- Esta es la imagen para la sección de reservaciones. La he actualizado. -->
+                    <img src="https://static.vecteezy.com/system/resources/previews/037/336/432/original/reserve-button-flat-icon-restaurant-hotel-reservation-sign-symbol-free-vector.jpg" alt="Mesa romántica para parejas en el café" class="w-full md:w-1/2 rounded-xl shadow-lg">
+                </div>
+            </section>
+    
+            <!-- Sección de contacto (oculta por defecto) -->
+            <section id="contacto" class="page-section hidden">
+                <h2 class="text-4xl font-bold text-center text-pink-600 mb-8">Contáctanos</h2>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-2">Visítanos</h3>
+                        <p class="text-lg text-gray-600">CP:725, Ciudad Nova</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-2">Llámanos</h3>
+                        <p class="text-lg text-gray-600">48079275437</p>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-2">Horario</h3>
+                        <p class="text-lg text-gray-600">Lunes a Viernes: 9am - 9pm</p>
+                        <p class="text-lg text-gray-600">Sábados y Domingos: 10am - 8pm</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal para el mensaje de reservación (inicialmente oculto) -->
+    <div id="reservationModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 class="text-3xl font-bold text-pink-600 mb-4">¡Reservación Exitosa!</h3>
+            <p class="text-lg text-gray-700 mb-6">Nos pondremos en contacto contigo pronto para confirmar tu mesa.</p>
+            <button onclick="closeModal()" class="bg-pink-400 hover:bg-pink-500 text-white font-bold py-2 px-4 rounded-full">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // Función para mostrar una página y ocultar las demás
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            const activeSection = document.getElementById(pageId);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+        }
+
+        // Función para mostrar el modal de reservación
+        function showReservationModal() {
+            const modal = document.getElementById('reservationModal');
+            modal.classList.remove('hidden');
+        }
+
+        // Función para cerrar el modal de reservación
+        function closeModal() {
+            const modal = document.getElementById('reservationModal');
+            modal.classList.add('hidden');
+        }
+
+        // Mostrar la página principal al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('principal');
+
+            // Previene el menú contextual del clic derecho
+            document.body.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
